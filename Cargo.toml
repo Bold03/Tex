@@ -1,0 +1,18 @@
+[package]
+name = "pbrgen"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.27"
+wgpu = "0.19"
+pollster = "0.3"
+bytemuck = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png", "tga"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+
+[dev-dependencies]
+naga = { version = "0.19", features = ["wgsl-in"] }
